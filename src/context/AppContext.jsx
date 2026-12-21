@@ -103,7 +103,27 @@ function load() {
     if (!raw) return seed();
     const parsed = JSON.parse(raw);
     if (parsed.version !== 1) return seed();
-    return { ...seed(), ...parsed };
+    const defaults = seed();
+    const mergeById = (baseItems = [], storedItems = []) => {
+      const storedById = new Map(storedItems.map((item) => [item.id, item]));
+      const baseIds = new Set(baseItems.map((item) => item.id));
+      return [
+        ...baseItems.map((item) => ({ ...item, ...(storedById.get(item.id) || {}) })),
+        ...storedItems.filter((item) => !baseIds.has(item.id)),
+      ];
+    };
+    return {
+      ...defaults,
+      ...parsed,
+      projects: mergeById(defaults.projects, parsed.projects),
+      schemes: mergeById(defaults.schemes, parsed.schemes).map((scheme) => {
+        const current = defaults.schemes.find((item) => item.id === scheme.id);
+        const stored = parsed.schemes?.find((item) => item.id === scheme.id);
+        return current && stored && !stored.edited && current.updated > (stored.updated || "")
+          ? { ...scheme, ...current }
+          : scheme;
+      }),
+    };
   } catch {
     return seed();
   }

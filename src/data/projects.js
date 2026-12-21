@@ -15,6 +15,7 @@ export const PROJECTS = [
     status: "In Progress",
     progress: 62,
     households: 180,
+    officialLine: "A shared rooftop and car-park array serving two wards, with power generation credited directly to participating households.",
     summary: "A shared rooftop and car-park array for two wards, with generation credited back to participating households.",
     description:
       "Households that cannot fit a full system on their own roof can buy a share of a ward-level array on a school and a bus-stand canopy. The project is designed for grid connection through BESCOM.",
@@ -42,6 +43,7 @@ export const PROJECTS = [
     status: "Completed",
     progress: 100,
     households: 96,
+    officialLine: "Common-area and lift load coverage for three apartment associations, successfully commissioned last summer.",
     summary: "Common-area and lift load for three apartment associations, commissioned last summer.",
     description:
       "Three associations combined their terrace rights. The system supplies corridor, lift, and pump load. Flats were not individually metered; the saving shows up in the common-area bill.",
@@ -68,6 +70,7 @@ export const PROJECTS = [
     status: "In Progress",
     progress: 41,
     households: 140,
+    officialLine: "A community subscription model connecting households to an existing wind project in Karnataka's high-wind-potential district, avoiding on-site turbine infrastructure.",
     summary: "A community subscription into a wind project already in a windy district, rather than turbines inside the town.",
     description:
       "This is not a rooftop product. A producer cooperative is raising local participation for a 2 MW share of a larger wind site. Households subscribe; they do not host a turbine.",
@@ -94,6 +97,7 @@ export const PROJECTS = [
     status: "Approved",
     progress: 18,
     households: 210,
+    officialLine: "Daytime solar power for irrigation pumps on a single feeder, aligned with national agriculture solarisation initiatives.",
     summary: "Daytime solar for irrigation pumps on one feeder, aligned with the national agriculture solarisation route.",
     description:
       "Farmers on a single feeder asked for a shared design instead of 210 separate quotations. The panchayat will use the PM-KUSUM route where a household pump qualifies, and a feeder study where it does not.",
@@ -119,6 +123,7 @@ export const PROJECTS = [
     status: "Proposed",
     progress: 8,
     households: 40,
+    officialLine: "A proposed micro-hydroelectric installation using existing irrigation canal infrastructure, currently in the consent process stage.",
     summary: "A proposed micro-hydro drop on an existing irrigation canal, still at the consent stage.",
     description:
       "A college group measured a canal drop that already exists. No new dam is proposed. The file needs irrigation-department consent, a dry-season flow check, and a clearance view before anyone treats it as a project.",
@@ -144,6 +149,7 @@ export const PROJECTS = [
     status: "Completed",
     progress: 100,
     households: 80,
+    officialLine: "A school-based solar installation serving as the town's educational site, with grid backup during evening study hours.",
     summary: "A school array used as the town’s teaching site, with evening study-hour backup from the grid.",
     description:
       "The array supplies classrooms and a computer room. Families of students join the energy club; the ‘households’ count is the club, not flats connected to the meter.",
@@ -170,6 +176,7 @@ export const PROJECTS = [
     status: "In Progress",
     progress: 54,
     households: 64,
+    officialLine: "A biogas digester processing market waste to power a community kitchen, displacing conventional LPG consumption.",
     summary: "A digester for market waste and a community kitchen, replacing part of the LPG use.",
     description:
       "The plant takes sorted vegetable waste from the market. It is a gas project, not an electricity plant. Capacity is expressed as the electrical equivalent of the gas used by the kitchen stoves, so it can sit beside the other projects.",
@@ -196,6 +203,7 @@ export const PROJECTS = [
     status: "Proposed",
     progress: 5,
     households: 120,
+    officialLine: "A proposed ground-mounted solar array on municipal revenue land at the city periphery, with land status currently under verification.",
     summary: "A proposed ground array on revenue land at the edge of the city. Land status is not settled.",
     description:
       "Residents asked for a ground plant because many houses have small, shaded roofs. The proposal stays at ‘proposed’ until the land classification and evacuation path are confirmed. Interest registration does not reserve a share.",

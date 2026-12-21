@@ -64,7 +64,7 @@ export function ProjectBrowser({ base, allowPropose }) {
                   <Badge tone={statusTone(project.status)}>{project.status}</Badge>
                 </div>
                 <p className="mt-1 flex items-center gap-1 text-xs text-mute"><MapPin size={13} /> {project.location}</p>
-                <p className="mt-2 line-clamp-2 text-sm leading-6 text-mute">{project.summary}</p>
+                <p className="mt-2 line-clamp-2 text-sm leading-6 text-mute">{project.officialLine || project.summary}</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold text-ink">
                   <span>{project.type}</span>
                   <span className="text-right">{formatNumber(project.capacityKw)} kW</span>
@@ -228,6 +228,7 @@ export function ProjectDetail({ base }) {
             <Badge tone={statusTone(project.status)}>{project.status}</Badge>
           </div>
           <p className="mt-4 text-sm leading-7 text-ink">{project.description}</p>
+          {project.officialLine ? <blockquote className="mt-4 rounded-2xl border-l-4 border-forest bg-canvas px-4 py-3 text-sm italic leading-6 text-mute">“{project.officialLine}”</blockquote> : null}
           <h2 className="mt-5 font-sans text-base font-extrabold">Objectives</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-mute">
             {(project.objectives || []).map((item) => <li key={item}>{item}</li>)}
