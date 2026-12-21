@@ -86,14 +86,17 @@ export function SchemeDetail({ base }) {
         <div className="flex flex-wrap gap-2">
           <Badge>{scheme.category}</Badge>
           <Badge tone="slate">{scheme.level}</Badge>
-          {scheme.edited ? <Badge tone="gold">Edited in this portal — check the official page</Badge> : <Badge tone="mint">Official source on record</Badge>}
+          {scheme.edited ? <Badge tone="gold">Edited in this portal — check the official page</Badge> : scheme.verified ? <Badge tone="mint">Official source on record</Badge> : <Badge tone="gold">Source link needs manual verification</Badge>}
+          {scheme.applicationStatus ? <Badge tone="slate">Status checked {formatDate(scheme.reviewed)}</Badge> : null}
         </div>
         <h1 className="mt-3 font-sans text-2xl font-extrabold">{scheme.name}</h1>
         <p className="mt-3 text-sm leading-7">{scheme.description}</p>
+        {scheme.applicationStatus ? <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-950"><strong>Application status:</strong> {scheme.applicationStatus}</p> : null}
         <a className="mt-4 inline-flex items-center gap-2 rounded-full bg-pine px-4 py-2 text-sm font-bold text-white" href={scheme.officialUrl} target="_blank" rel="noreferrer">
           Official website <ExternalLink size={16} />
         </a>
       </Card>
+      {scheme.id === "pm-surya-ghar" ? <SubsidyCalculator /> : null}
       <div className="grid gap-4 md:grid-cols-2">
         <Info title="Eligibility" items={scheme.eligibility} />
         <Info title="Subsidy information" items={scheme.subsidy} />
@@ -126,6 +129,13 @@ export function SchemeDetail({ base }) {
       </Card>
     </div>
   );
+}
+
+function SubsidyCalculator() {
+  const [capacity, setCapacity] = useState("3");
+  const kw = Math.max(0, Number(capacity) || 0);
+  const subsidy = Math.min(kw, 2) * 30000 + Math.min(Math.max(kw - 2, 0), 1) * 18000;
+  return <Card><h2 className="font-sans text-base font-extrabold">Illustrative central assistance calculator</h2><p className="mt-2 text-xs leading-5 text-mute">Published general-category structure: ₹30,000/kW for the first 2 kW, ₹18,000/kW for capacity from 2 to 3 kW, capped at ₹78,000. Actual eligibility, equipment, state category, commissioning, application window, and claim approval are controlled by the official scheme.</p><div className="mt-3 flex flex-wrap items-end gap-3"><label className="text-xs font-bold">System capacity (kW)<input className="mt-1 block w-40 rounded-xl border border-[#E7EEE9] px-3 py-2 text-sm" type="number" min="0" step="0.1" value={capacity} onChange={event=>setCapacity(event.target.value)}/></label><div className="rounded-xl bg-mint px-4 py-2"><p className="text-[10px] text-pine">Illustrative amount</p><p className="text-lg font-extrabold text-pine">₹{subsidy.toLocaleString("en-IN")}</p></div></div><div className="mt-4 overflow-x-auto"><table className="w-full max-w-xl text-left text-xs"><thead><tr className="border-b text-mute"><th className="p-2">Capacity</th><th className="p-2">Illustrative assistance</th></tr></thead><tbody>{[[1,30000],[2,60000],[3,78000],[4,78000]].map(([kw,value])=><tr className="border-b last:border-0" key={kw}><td className="p-2">{kw} kW</td><td className="p-2">₹{value.toLocaleString("en-IN")}</td></tr>)}</tbody></table></div><p className="mt-3 text-[11px] leading-5 text-mute">Source structure is published in MNRE’s scheme guidelines. Application slots may be paused; check <a className="font-bold text-forest underline" href="https://pmsuryaghar.gov.in/" target="_blank" rel="noreferrer">pmsuryaghar.gov.in</a> before taking action.</p></Card>;
 }
 
 function Info({ title, items = [] }) {

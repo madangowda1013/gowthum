@@ -4,6 +4,8 @@ export const SCHEME_CATEGORIES = [
   "State electricity relief",
   "State agency",
   "National mission",
+  "State policy",
+  "Distribution company",
 ];
 
 export const SCHEMES = [
@@ -48,6 +50,7 @@ export const SCHEMES = [
     source: "MNRE national rooftop portal, PM Surya Ghar: Muft Bijli Yojana",
     updated: "2026-12-18",
     reviewed: "2026-12-21",
+    applicationStatus: "As of 18 Dec 2026: MNRE paused new non-ULA applications while the active pipeline was at the target; check the portal for available slots.",
     faqs: [
       {
         q: "Will my bill become zero?",
@@ -97,6 +100,7 @@ export const SCHEMES = [
     source: "MNRE PM-KUSUM portal and scheme guidelines",
     updated: "2026-12-18",
     reviewed: "2026-12-21",
+    applicationStatus: "Component and state status varies. Limited extensions apply to some already-advanced projects; a new application window is not confirmed here.",
     faqs: [
       {
         q: "Is KUSUM the same as PM Surya Ghar?",
@@ -187,6 +191,46 @@ export const SCHEMES = [
         a: "Not automatically. If you already stay under 200 units, solar may save less on the bill and the payback gets longer. If you use more, or you want to cut grid units for environmental reasons, run the calculator and compare. The calculator does not model Gruha Jyothi slab rules.",
       },
     ],
+  },
+  {
+    id: "karnataka-renewable-energy-policy-2022-2027",
+    name: "Karnataka Renewable Energy Policy 2022–2027",
+    category: "State policy",
+    level: "Karnataka",
+    verified: false,
+    edited: false,
+    applicationStatus: "Policy reference period 2022–2027; check the official Energy Department page for amendments and current notifications.",
+    summary: "State policy framework for renewable energy development in Karnataka.",
+    description: "The Karnataka government’s Renewable Energy Policy 2022–2027 sets a state framework for renewable energy development. Policy priorities and project eligibility depend on the published policy text and later government orders. UrjaSetu does not treat this policy page as a household subsidy or an open application notice.",
+    eligibility: ["This is a policy framework, not a single household application scheme.","Project-specific eligibility must be checked in the applicable policy clauses, government orders, and agency notices."],
+    subsidy: ["No general household subsidy amount is stated in this card.","Use a specific current government notification for any financial assistance or project incentive."],
+    documents: ["Read the official policy and current amendments applicable to the proposed project."],
+    procedure: ["Review the government policy page and associated official documents.","Confirm current project requirements with the Energy Department, KREDL, or relevant electricity distribution company."],
+    officialUrl: "https://energy.karnataka.gov.in/22/Government%20Policy/en",
+    source: "Government of Karnataka, Energy Department policy page",
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
+    faqs: [],
+  },
+  {
+    id: "mescom-rooftop-solar",
+    name: "MESCOM rooftop solar and distribution guidance",
+    category: "Distribution company",
+    level: "Karnataka · MESCOM service area",
+    verified: false,
+    edited: false,
+    applicationStatus: "Follow the current MESCOM and KERC instructions for the consumer’s connection and tariff category.",
+    summary: "Local distribution-company reference for rooftop solar consumers in MESCOM’s service area.",
+    description: "Rooftop solar interconnection, metering, and billing are handled under applicable electricity regulations and the distribution company process. This information card points MESCOM consumers to the utility’s rooftop-solar page. It does not establish a subsidy, tariff, or technical approval.",
+    eligibility: ["For electricity consumers served by MESCOM; confirm the distribution company printed on the bill.","Technical feasibility and metering requirements are connection-specific."],
+    subsidy: ["No subsidy amount is stated by this utility information card.","Central assistance, when available, is subject to PM Surya Ghar eligibility and application status."],
+    documents: ["Use MESCOM’s current consumer checklist and the latest electricity bill; additional documents depend on the connection."],
+    procedure: ["Review the MESCOM rooftop-solar information page.","Confirm current interconnection and meter requirements with MESCOM.","Check current KERC orders and tariff terms before selecting net or gross metering."],
+    officialUrl: "https://mescom.karnataka.gov.in/43/solar-roof-top-%28srptv%29-system/en",
+    source: "Mangalore Electricity Supply Company Limited (MESCOM)",
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
+    faqs: [],
   },
   {
     id: "national-green-hydrogen-mission",

@@ -25,4 +25,14 @@ export default defineConfig({
     strictPort: true,
     host: true,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("/node_modules/recharts/")) return "charts";
+          if (id.includes("/node_modules/victory-vendor/") || id.includes("/node_modules/recharts-scale/")) return "chart-utils";
+        },
+      },
+    },
+  },
 });

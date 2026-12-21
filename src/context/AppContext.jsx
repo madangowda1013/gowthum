@@ -51,9 +51,9 @@ const USERS = [
 function seed() {
   return {
     version: 1,
-    users: USERS,
+    users: USERS.map((user) => ({ ...user, demo: true })),
     sessionUserId: null,
-    projects: PROJECTS.map((project) => ({ ...project, interests: [] })),
+    projects: PROJECTS.map((project) => ({ ...project, classification: "Demonstration", interests: [] })),
     suggestions: SUGGESTIONS,
     wastage: WASTAGE_REPORTS,
     leads: [],
@@ -115,6 +115,7 @@ function load() {
     return {
       ...defaults,
       ...parsed,
+      users: (parsed.users || defaults.users).map((user) => ({ ...user, demo: user.demo ?? true })),
       projects: mergeById(defaults.projects, parsed.projects),
       schemes: mergeById(defaults.schemes, parsed.schemes).map((scheme) => {
         const current = defaults.schemes.find((item) => item.id === scheme.id);
@@ -257,6 +258,7 @@ export function AppProvider({ children }) {
 
   const api = useMemo(() => {
     const notify = (partial) => {
+      if (localStorage.getItem("urjasetu-notifications") === "off") return;
       dispatch({
         type: "ADD_NOTIFICATION",
         payload: {
@@ -291,9 +293,17 @@ export function AppProvider({ children }) {
           email,
           password: form.password,
           role: "user",
+          demo: true,
           active: true,
           phone: form.phone.trim(),
           city: form.city.trim(),
+          district: (form.district || "").trim(),
+          state: (form.state || "").trim() || "Karnataka",
+          householdCategory: form.householdCategory || "Household",
+          monthlyConsumptionKwh: Number(form.monthlyConsumptionKwh) || null,
+          solarStatus: form.solarStatus || "Unknown",
+          preferredEnergySource: form.preferredEnergySource || "Not specified",
+          createdAt: new Date().toISOString(),
           householdSize: Number(form.householdSize) || 1,
           discom: form.discom.trim() || "BESCOM",
         };
@@ -307,6 +317,7 @@ export function AppProvider({ children }) {
         const record = {
           ...project,
           id: uid("p"),
+          classification: "Community-submitted",
           interests: [],
           progress: Number(project.progress) || 0,
           households: Number(project.households) || 0,

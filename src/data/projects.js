@@ -1,4 +1,4 @@
-export const PROJECT_TYPES = ["Solar", "Wind", "Hydropower", "Biomass"];
+export const PROJECT_TYPES = ["Solar", "Wind", "Hydropower", "Biomass", "Hybrid renewable energy"];
 export const PROJECT_STATUSES = ["Proposed", "Approved", "In Progress", "Completed"];
 
 export const PROJECTS = [
