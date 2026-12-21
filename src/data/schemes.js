@@ -3,9 +3,6 @@ export const SCHEME_CATEGORIES = [
   "Agriculture",
   "State electricity relief",
   "State agency",
-  "National mission",
-  "State policy",
-  "Distribution company",
 ];
 
 export const SCHEMES = [
@@ -19,7 +16,7 @@ export const SCHEMES = [
     summary:
       "The national residential rooftop solar programme. Households apply on the central portal; the ESCOM handles interconnection.",
     description:
-      "PM Surya Ghar supports eligible grid-connected residential rooftop solar. The scheme targets one crore household installations by 31 March 2027. As of 18 December 2026, MNRE said new non-ULA applications were paused because the active application pipeline had reached the target; the ministry may reopen slots as stagnant applications are archived. Check the live national portal for current availability. Generation and bill savings depend on consumption, shade, system size, and the DISCOM arrangement; 300 units is not a guaranteed monthly benefit.",
+      "PM Surya Ghar supports grid-connected rooftop solar for residential electricity consumers. The public aim is that a rightly sized system can offset a household bill in the range the ministry has described, about 300 units a month. That depends on consumption, shade, and system size. It is not a promise that the grid will gift 300 units.",
     eligibility: [
       "The applicant is a residential electricity consumer in India.",
       "The system is grid-connected rooftop solar, applied through the national portal.",
@@ -40,7 +37,7 @@ export const SCHEMES = [
       "The live checklist on pmsuryaghar.gov.in overrides this list.",
     ],
     procedure: [
-      "Check the national portal for an available application slot before starting. As of 18 December 2026, new non-ULA applications were paused while stagnant applications were reviewed; availability can change.",
+      "Register on the national portal with the consumer number and mobile number.",
       "Complete the application and follow the portal’s vendor or DISCOM flow.",
       "The ESCOM checks technical feasibility and interconnection.",
       "Install, inspect, and commission the system through that same process.",
@@ -48,9 +45,8 @@ export const SCHEMES = [
     ],
     officialUrl: "https://pmsuryaghar.gov.in",
     source: "MNRE national rooftop portal, PM Surya Ghar: Muft Bijli Yojana",
-    updated: "2026-12-18",
+    updated: "2024-03-01",
     reviewed: "2026-12-21",
-    applicationStatus: "As of 18 Dec 2026: MNRE paused new non-ULA applications while the active pipeline was at the target; check the portal for available slots.",
     faqs: [
       {
         q: "Will my bill become zero?",
@@ -72,7 +68,7 @@ export const SCHEMES = [
     summary:
       "The national scheme for farmer solar plants, standalone solar pumps, and solarisation of agriculture pumps.",
     description:
-      "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan has three components. Component A supports decentralised solar plants, Component B standalone solar agriculture pumps, and Component C solarisation of grid-connected pumps, including feeder-level solarisation. MNRE lists the original scheme period through 31 March 2026, with later notices allowing limited financial-closure and completion extensions for eligible projects already advanced under the scheme. These extensions do not establish that a new Karnataka application window is open. Check MNRE and KREDL for the current component-specific status.",
+      "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan has three components. Component A supports decentralised solar plants up to 2 MW on barren, fallow, or agricultural land, with power sold to the DISCOM. Component B supports standalone solar agriculture pumps. Component C supports solarisation of grid-connected agriculture pumps, including feeder-level solarisation.",
     eligibility: [
       "Component A is aimed at farmers, cooperatives, panchayats, and farmer organisations with suitable land, and at developers working with them under the scheme rules.",
       "Component B is for farmers who need a standalone solar pump where the scheme is open in the state.",
@@ -92,15 +88,14 @@ export const SCHEMES = [
     ],
     procedure: [
       "Read the current component guidelines on the MNRE KUSUM portal.",
-      "Check MNRE and Karnataka's state nodal agency for a current component notice or application window before applying.",
+      "Apply through the state nodal agency when the component is open in Karnataka.",
       "Do not pay a full ‘booking amount’ to an agent who claims to bypass that portal.",
       "Keep the feasibility and work-order papers with the panchayat file.",
     ],
     officialUrl: "https://pmkusum.mnre.gov.in",
     source: "MNRE PM-KUSUM portal and scheme guidelines",
-    updated: "2026-12-18",
+    updated: "2024-01-15",
     reviewed: "2026-12-21",
-    applicationStatus: "Component and state status varies. Limited extensions apply to some already-advanced projects; a new application window is not confirmed here.",
     faqs: [
       {
         q: "Is KUSUM the same as PM Surya Ghar?",
@@ -189,87 +184,6 @@ export const SCHEMES = [
       {
         q: "Should I skip solar because 200 units are free?",
         a: "Not automatically. If you already stay under 200 units, solar may save less on the bill and the payback gets longer. If you use more, or you want to cut grid units for environmental reasons, run the calculator and compare. The calculator does not model Gruha Jyothi slab rules.",
-      },
-    ],
-  },
-  {
-    id: "karnataka-renewable-energy-policy-2022-2027",
-    name: "Karnataka Renewable Energy Policy 2022–2027",
-    category: "State policy",
-    level: "Karnataka",
-    verified: false,
-    edited: false,
-    applicationStatus: "Policy reference period 2022–2027; check the official Energy Department page for amendments and current notifications.",
-    summary: "State policy framework for renewable energy development in Karnataka.",
-    description: "The Karnataka government’s Renewable Energy Policy 2022–2027 sets a state framework for renewable energy development. Policy priorities and project eligibility depend on the published policy text and later government orders. UrjaSetu does not treat this policy page as a household subsidy or an open application notice.",
-    eligibility: ["This is a policy framework, not a single household application scheme.","Project-specific eligibility must be checked in the applicable policy clauses, government orders, and agency notices."],
-    subsidy: ["No general household subsidy amount is stated in this card.","Use a specific current government notification for any financial assistance or project incentive."],
-    documents: ["Read the official policy and current amendments applicable to the proposed project."],
-    procedure: ["Review the government policy page and associated official documents.","Confirm current project requirements with the Energy Department, KREDL, or relevant electricity distribution company."],
-    officialUrl: "https://energy.karnataka.gov.in/22/Government%20Policy/en",
-    source: "Government of Karnataka, Energy Department policy page",
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
-    faqs: [],
-  },
-  {
-    id: "mescom-rooftop-solar",
-    name: "MESCOM rooftop solar and distribution guidance",
-    category: "Distribution company",
-    level: "Karnataka · MESCOM service area",
-    verified: false,
-    edited: false,
-    applicationStatus: "Follow the current MESCOM and KERC instructions for the consumer’s connection and tariff category.",
-    summary: "Local distribution-company reference for rooftop solar consumers in MESCOM’s service area.",
-    description: "Rooftop solar interconnection, metering, and billing are handled under applicable electricity regulations and the distribution company process. This information card points MESCOM consumers to the utility’s rooftop-solar page. It does not establish a subsidy, tariff, or technical approval.",
-    eligibility: ["For electricity consumers served by MESCOM; confirm the distribution company printed on the bill.","Technical feasibility and metering requirements are connection-specific."],
-    subsidy: ["No subsidy amount is stated by this utility information card.","Central assistance, when available, is subject to PM Surya Ghar eligibility and application status."],
-    documents: ["Use MESCOM’s current consumer checklist and the latest electricity bill; additional documents depend on the connection."],
-    procedure: ["Review the MESCOM rooftop-solar information page.","Confirm current interconnection and meter requirements with MESCOM.","Check current KERC orders and tariff terms before selecting net or gross metering."],
-    officialUrl: "https://mescom.karnataka.gov.in/43/solar-roof-top-%28srptv%29-system/en",
-    source: "Mangalore Electricity Supply Company Limited (MESCOM)",
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
-    faqs: [],
-  },
-  {
-    id: "national-green-hydrogen-mission",
-    name: "National Green Hydrogen Mission",
-    category: "National mission",
-    level: "National",
-    verified: true,
-    edited: false,
-    summary:
-      "A national mission to develop green hydrogen production, use, and enabling infrastructure; it is not a household rooftop-solar subsidy.",
-    description:
-      "The mission aims to establish a green hydrogen ecosystem and support production and use across sectors such as refining, fertiliser, steel, and transport. Its SIGHT incentives target eligible electrolyser manufacturing and green hydrogen production. This is industrial and infrastructure policy, not direct assistance for a household solar system or the projects listed in this community demo.",
-    eligibility: [
-      "Eligibility depends on a specific MNRE programme, tender, or incentive window under the mission.",
-      "Household rooftop solar consumers do not qualify for a household subsidy through this mission.",
-      "Read the active tender or programme document for eligible applicants and requirements.",
-    ],
-    subsidy: [
-      "Mission-level SIGHT incentives include support for domestic electrolyser manufacturing and green hydrogen production, through programme-specific selection and terms.",
-      "No household rebate or general community-project grant is stated on this card.",
-      "Amounts, applicants, and windows depend on current MNRE documents and tenders.",
-    ],
-    documents: [
-      "Documents vary by the specific SIGHT tender or mission programme.",
-      "Use the live MNRE mission portal and tender documents for the authoritative checklist.",
-    ],
-    procedure: [
-      "Review the National Green Hydrogen Mission portal and its current scheme pages.",
-      "Identify an active tender or programme that matches the organisation and project.",
-      "Apply through the process named in that official notice; this portal does not submit mission applications.",
-    ],
-    officialUrl: "https://nghm.mnre.gov.in/overviews?language=en",
-    source: "MNRE National Green Hydrogen Mission portal",
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
-    faqs: [
-      {
-        q: "Does this mission pay for household rooftop solar?",
-        a: "No. Mission incentives are aimed at eligible green hydrogen production and electrolyser manufacturing programmes, not ordinary household rooftop systems.",
       },
     ],
   },

@@ -6,7 +6,7 @@ import { LESSONS } from "@/data/learning";
 import { SUGGESTIONS, WASTAGE_REPORTS } from "@/data/community";
 import { commit } from "@/api/client";
 
-const STORAGE_KEY = "urjasetu-store-v2";
+const STORAGE_KEY = "urjasetu-store-v1";
 const AppContext = createContext(null);
 
 const USERS = [
@@ -51,9 +51,9 @@ const USERS = [
 function seed() {
   return {
     version: 1,
-    users: USERS.map((user) => ({ ...user, demo: true })),
+    users: USERS,
     sessionUserId: null,
-    projects: PROJECTS.map((project) => ({ ...project, classification: "Demonstration", interests: [] })),
+    projects: PROJECTS.map((project) => ({ ...project, interests: [] })),
     suggestions: SUGGESTIONS,
     wastage: WASTAGE_REPORTS,
     leads: [],
@@ -103,28 +103,7 @@ function load() {
     if (!raw) return seed();
     const parsed = JSON.parse(raw);
     if (parsed.version !== 1) return seed();
-    const defaults = seed();
-    const mergeById = (baseItems = [], storedItems = []) => {
-      const storedById = new Map(storedItems.map((item) => [item.id, item]));
-      const baseIds = new Set(baseItems.map((item) => item.id));
-      return [
-        ...baseItems.map((item) => ({ ...item, ...(storedById.get(item.id) || {}) })),
-        ...storedItems.filter((item) => !baseIds.has(item.id)),
-      ];
-    };
-    return {
-      ...defaults,
-      ...parsed,
-      users: (parsed.users || defaults.users).map((user) => ({ ...user, demo: user.demo ?? true })),
-      projects: mergeById(defaults.projects, parsed.projects),
-      schemes: mergeById(defaults.schemes, parsed.schemes).map((scheme) => {
-        const current = defaults.schemes.find((item) => item.id === scheme.id);
-        const stored = parsed.schemes?.find((item) => item.id === scheme.id);
-        return current && stored && !stored.edited && current.updated > (stored.updated || "")
-          ? { ...scheme, ...current }
-          : scheme;
-      }),
-    };
+    return { ...seed(), ...parsed };
   } catch {
     return seed();
   }
@@ -258,7 +237,6 @@ export function AppProvider({ children }) {
 
   const api = useMemo(() => {
     const notify = (partial) => {
-      if (localStorage.getItem("urjasetu-notifications") === "off") return;
       dispatch({
         type: "ADD_NOTIFICATION",
         payload: {
@@ -293,17 +271,9 @@ export function AppProvider({ children }) {
           email,
           password: form.password,
           role: "user",
-          demo: true,
           active: true,
           phone: form.phone.trim(),
           city: form.city.trim(),
-          district: (form.district || "").trim(),
-          state: (form.state || "").trim() || "Karnataka",
-          householdCategory: form.householdCategory || "Household",
-          monthlyConsumptionKwh: Number(form.monthlyConsumptionKwh) || null,
-          solarStatus: form.solarStatus || "Unknown",
-          preferredEnergySource: form.preferredEnergySource || "Not specified",
-          createdAt: new Date().toISOString(),
           householdSize: Number(form.householdSize) || 1,
           discom: form.discom.trim() || "BESCOM",
         };
@@ -317,7 +287,6 @@ export function AppProvider({ children }) {
         const record = {
           ...project,
           id: uid("p"),
-          classification: "Community-submitted",
           interests: [],
           progress: Number(project.progress) || 0,
           households: Number(project.households) || 0,

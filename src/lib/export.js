@@ -2,10 +2,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
 export function downloadCsv(filename, rows) {
-  const table = rows.length && !Array.isArray(rows[0])
-    ? [Object.keys(rows[0]), ...rows.map((row) => Object.values(row))]
-    : rows;
-  const csv = table
+  const csv = rows
     .map((row) =>
       row
         .map((cell) => `"${String(cell ?? "").replaceAll('"', '""')}"`)

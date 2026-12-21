@@ -185,14 +185,6 @@ export function LessonDetail({ base, allowQuiz = false }) {
       <ListSection title="Limitations" items={lesson.sections.limitations} />
       <ListSection title="Applications" items={lesson.sections.applications} />
       <Section title="Environmental benefits" body={lesson.sections.environment} />
-      {lesson.references?.length ? (
-        <Card>
-          <h2 className="font-sans text-base font-extrabold">Official references</h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            {lesson.references.map((reference) => <li key={reference.url}><a className="inline-flex items-center gap-1 font-bold text-forest underline" href={reference.url} target="_blank" rel="noreferrer">{reference.label} ↗</a></li>)}
-          </ul>
-        </Card>
-      ) : null}
       {relatedSession ? (
         <Card>
           <h2 className="font-sans text-base font-extrabold">Guided session · {relatedSession.title}</h2>

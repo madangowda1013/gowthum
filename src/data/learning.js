@@ -9,30 +9,12 @@ export const CATEGORIES = [
 
 export const LESSONS = [
   {
-    slug: "renewable-energy-introduction",
-    category: "Energy Conservation",
-    level: "Beginner",
-    minutes: 7,
-    title: "Introduction to renewable energy",
-    summary: "What renewable energy means, why it matters, and where each technology fits.",
-    references: [{ label: "MNRE renewable energy information", url: "https://mnre.gov.in/ministry/our-division/details/solar-QjM4ETMtQWa" }],
-    sections: {
-      introduction: "Renewable energy comes from sources that are naturally replenished on human timescales, such as sunlight, wind, flowing water, and sustainably available organic material. Renewable does not mean impact-free: every project needs a site, equipment, grid connection, and a plan for maintenance and end of life.",
-      how: "Solar photovoltaics turn light into electricity. Wind turbines convert moving air into electricity. Hydropower uses a height difference and water flow. Biomass can produce heat, biogas, or electricity from suitable organic feedstock. These technologies have different timing, siting, and storage needs.",
-      advantages: ["Renewable sources can reduce use of fossil fuels when they displace fossil electricity.","Solar and wind require no fuel during operation.","Distributed projects can supply local daytime loads and diversify energy sources."],
-      limitations: ["Solar and wind vary with weather and time; storage and grid planning may be needed.","Land, water, materials, wildlife, waste, and community consent need careful consideration.","The best technology depends on local resource, cost, demand, and the grid."],
-      applications: ["Rooftop and ground-mounted solar electricity.","Wind farms in suitable resource areas.","Small hydropower where flow, head, ecology, and permissions support it.","Biogas from suitable sorted organic waste."],
-      environment: "A project’s environmental value depends on what energy it replaces and its full life cycle. Renewable projects still need responsible siting, safety, community consultation, and end-of-life management.",
-    },
-  },
-  {
     slug: "solar-energy",
     category: "Solar Energy",
     level: "Beginner",
     minutes: 8,
     title: "Solar energy for a household",
     summary: "How a rooftop system makes electricity, what it can and cannot run, and what has to be true of the roof.",
-    references: [{ label: "MNRE solar information", url: "https://mnre.gov.in/ministry/our-division/details/solar-QjM4ETMtQWa" }, { label: "PM Surya Ghar official portal", url: "https://pmsuryaghar.gov.in/" }],
     sections: {
       introduction:
         "A solar panel turns daylight into direct current. An inverter turns that into the alternating current your fans, lights, and pump already use. In Karnataka the useful sun is strong for much of the year, but June to August is often cloudier, and a shady neem over the terrace can matter more than the brand of the panel.",
@@ -57,23 +39,6 @@ export const LESSONS = [
       ],
       environment:
         "Every solar unit that replaces grid electricity avoids the fuel burned at power stations, which in India is still mostly coal. Making panels does take energy and materials. On a roof, the land question is already settled. A large ground plant needs a land answer, not a slogan.",
-    },
-  },
-  {
-    slug: "solar-installation-guide",
-    category: "Solar Energy",
-    level: "Beginner",
-    minutes: 10,
-    title: "Household solar installation guide",
-    summary: "A practical sequence from checking your bill and roof to commissioning and maintenance.",
-    references: [{ label: "MNRE solar information", url: "https://mnre.gov.in/ministry/our-division/details/solar-QjM4ETMtQWa" }, { label: "PM Surya Ghar official portal", url: "https://pmsuryaghar.gov.in/" }],
-    sections: {
-      introduction: "Start with your own electricity bill and a clear idea of what you want solar to supply. A home system is a site-specific electrical installation and an estimate does not establish technical feasibility or subsidy eligibility.",
-      how: "First review several bills and identify monthly units and daytime loads. Ask a qualified professional to inspect roof condition, usable area, shade, orientation, structure, wiring, and inverter placement. Compare a written system design with your consumption. Confirm the applicable national scheme and your distribution company’s process on their official sites. After installation, complete required inspection, meter, and commissioning steps before treating the system as grid connected.",
-      advantages: ["A bill-based design can make expected generation easier to compare with household use.","Written quotations and commissioning records make responsibilities clearer.","A maintenance plan can help identify soiling, damage, and inverter issues."],
-      limitations: ["Roof strength, shade, weather, and daytime use affect output.","Grid-connected systems need utility approvals and may not provide backup during an outage unless designed and approved for that function.","Application slots, scheme rules, and interconnection requirements can change."],
-      applications: ["Read bills and note monthly kWh, consumer number, and electricity provider.","Request an on-site roof and electrical assessment from qualified installers.","Compare system capacity, equipment, warranties, exclusions, and service terms.","Apply through the official portal if eligible and confirm the current DISCOM process.","Keep inspection, meter, commissioning, and warranty records; follow the installer’s maintenance manual."],
-      environment: "A well-sized rooftop system can provide renewable electricity without using new ground land. Keep panels and wiring safe, and arrange end-of-life handling through appropriate channels.",
     },
   },
   {
@@ -111,7 +76,6 @@ export const LESSONS = [
     level: "Beginner",
     minutes: 7,
     title: "Wind energy, without a turbine on the roof",
-    references: [{ label: "MNRE Wind overview", url: "https://mnre.gov.in/ministry/our-division/details/wind-QzM4ETMtQWa" }],
     summary: "Why wind farms belong in windy districts, and how a town household might still take part.",
     sections: {
       introduction:
@@ -166,7 +130,6 @@ export const LESSONS = [
     level: "Beginner",
     minutes: 7,
     title: "Hydropower, from dams to canal drops",
-    references: [{ label: "MNRE Small Hydro Power portal", url: "https://nrep.mnre.gov.in/shp-home" }],
     summary: "Moving water can turn a turbine. The size of the structure decides the impact.",
     sections: {
       introduction:
@@ -221,7 +184,6 @@ export const LESSONS = [
     level: "Beginner",
     minutes: 8,
     title: "Biomass, biogas, and the waste you actually have",
-    references: [{ label: "MNRE BioUrja portal", url: "https://biourja.mnre.gov.in/" }, { label: "MNRE Biogas programme", url: "https://biogas.mnre.gov.in/about-the-programmes" }],
     summary: "Plant and animal waste can make heat, gas, or electricity. It is clean only when the fuel is spare and the burning is controlled.",
     sections: {
       introduction:

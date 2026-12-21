@@ -295,7 +295,7 @@ function TopBar({ title, scope, onMenu }) {
           <span className="grid h-8 w-8 place-items-center rounded-full bg-pine text-xs font-bold text-white">{initials(session?.name)}</span>
           <span className="hidden text-left sm:block">
             <span className="block text-sm font-bold leading-4">{session?.name}</span>
-            <span className="block text-[11px] text-mute">{session?.role === "admin" ? "Administrator" : "Household account"}</span>
+            <span className="block text-[11px] text-mute">{greeting().replace("Good ", "")} · {session?.role}</span>
           </span>
         </button>
         {profileOpen ? (
