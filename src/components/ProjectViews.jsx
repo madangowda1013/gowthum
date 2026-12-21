@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { MapPin, Users } from "lucide-react";
 import { useApp } from "@/context/AppContext";
@@ -7,7 +7,8 @@ import { formatInr, formatNumber } from "@/lib/format";
 import { estimateAnnualKwh, YIELD_DISCLAIMER, yieldNote } from "@/lib/yield";
 import { co2Tonnes } from "@/lib/series";
 import { Badge, Button, Card, EmptyState, Field, Modal, SampleNote, fieldClass, statusTone } from "@/components/ui";
-import EnergyMap from "@/components/EnergyMap";
+
+const EnergyMap = lazy(() => import("@/components/EnergyMap"));
 
 export function ProjectBrowser({ base, allowPropose }) {
   const { projects, session } = useApp();
@@ -287,7 +288,9 @@ export function ProjectDetail({ base }) {
         </Card>
         <Card>
           <h2 className="mb-3 font-sans text-base font-extrabold">Location</h2>
-          <EnergyMap projects={[project]} />
+          <Suspense fallback={<div className="flex h-48 items-center justify-center bg-canvas text-sm text-mute">Loading map…</div>}>
+            <EnergyMap projects={[project]} />
+          </Suspense>
         </Card>
       </div>
       <Card>
