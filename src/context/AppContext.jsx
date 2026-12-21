@@ -6,7 +6,7 @@ import { LESSONS } from "@/data/learning";
 import { SUGGESTIONS, WASTAGE_REPORTS } from "@/data/community";
 import { commit } from "@/api/client";
 
-const STORAGE_KEY = "urjasetu-store-v1";
+const STORAGE_KEY = "urjasetu-store-v2";
 const AppContext = createContext(null);
 
 const USERS = [
