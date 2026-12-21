@@ -14,6 +14,7 @@ export function ProjectBrowser({ base, allowPropose }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("All");
   const [type, setType] = useState("All");
+  const [classification, setClassification] = useState("All");
   const [place, setPlace] = useState("");
   const [open, setOpen] = useState(false);
   const filtered = useMemo(
@@ -23,10 +24,11 @@ export function ProjectBrowser({ base, allowPropose }) {
         if (query && !blob.includes(query.trim().toLowerCase())) return false;
         if (status !== "All" && project.status !== status) return false;
         if (type !== "All" && project.type !== type) return false;
+        if (classification !== "All" && (project.classification || "Demonstration") !== classification) return false;
         if (place && !`${project.location} ${project.district}`.toLowerCase().includes(place.trim().toLowerCase())) return false;
         return true;
       }),
-    [place, projects, query, status, type]
+    [classification, place, projects, query, status, type]
   );
 
   return (
@@ -34,7 +36,7 @@ export function ProjectBrowser({ base, allowPropose }) {
       <SampleNote>
         These are demonstration projects stored in this browser. Registering interest does not reserve capacity or start a government application.
       </SampleNote>
-      <div className="mb-4 grid gap-3 md:grid-cols-4">
+      <div className="mb-4 grid gap-3 md:grid-cols-5">
         <input className={fieldClass} placeholder="Search projects" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search projects" />
         <input className={fieldClass} placeholder="Filter by location" value={place} onChange={(e) => setPlace(e.target.value)} aria-label="Filter by location" />
         <select className={fieldClass} value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status">
@@ -44,6 +46,9 @@ export function ProjectBrowser({ base, allowPropose }) {
         <select className={fieldClass} value={type} onChange={(e) => setType(e.target.value)} aria-label="Filter by energy type">
           <option>All</option>
           {PROJECT_TYPES.map((item) => <option key={item}>{item}</option>)}
+        </select>
+        <select className={fieldClass} value={classification} onChange={(e) => setClassification(e.target.value)} aria-label="Filter by project source">
+          <option>All</option><option>Verified government</option><option>Community-submitted</option><option>Demonstration</option>
         </select>
       </div>
       {allowPropose ? (
@@ -63,8 +68,9 @@ export function ProjectBrowser({ base, allowPropose }) {
                   <h2 className="font-sans text-base font-extrabold">{project.name}</h2>
                   <Badge tone={statusTone(project.status)}>{project.status}</Badge>
                 </div>
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-mute">{project.classification || "Demonstration"}</p>
                 <p className="mt-1 flex items-center gap-1 text-xs text-mute"><MapPin size={13} /> {project.location}</p>
-                <p className="mt-2 line-clamp-2 text-sm leading-6 text-mute">{project.summary}</p>
+                <p className="mt-2 line-clamp-2 text-sm leading-6 text-mute">{project.officialLine || project.summary}</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold text-ink">
                   <span>{project.type}</span>
                   <span className="text-right">{formatNumber(project.capacityKw)} kW</span>
@@ -227,7 +233,9 @@ export function ProjectDetail({ base }) {
             </div>
             <Badge tone={statusTone(project.status)}>{project.status}</Badge>
           </div>
+          <p className="mt-2 text-[10px] font-bold uppercase tracking-wide text-mute">{project.classification || "Demonstration"}</p>
           <p className="mt-4 text-sm leading-7 text-ink">{project.description}</p>
+          {project.officialLine ? <blockquote className="mt-4 rounded-2xl border-l-4 border-forest bg-canvas px-4 py-3 text-sm italic leading-6 text-mute">“{project.officialLine}”</blockquote> : null}
           <h2 className="mt-5 font-sans text-base font-extrabold">Objectives</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-mute">
             {(project.objectives || []).map((item) => <li key={item}>{item}</li>)}
