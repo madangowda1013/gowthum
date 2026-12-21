@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { MapPin, Users } from "lucide-react";
+import { ExternalLink, MapPin, Users } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { PROJECT_STATUSES, PROJECT_TYPES } from "@/data/projects";
 import { formatInr, formatNumber } from "@/lib/format";
@@ -8,6 +8,7 @@ import { estimateAnnualKwh, YIELD_DISCLAIMER, yieldNote } from "@/lib/yield";
 import { co2Tonnes } from "@/lib/series";
 import { Badge, Button, Card, EmptyState, Field, Modal, SampleNote, fieldClass, statusTone } from "@/components/ui";
 import EnergyMap from "@/components/EnergyMap";
+import { PROJECT_OFFICIAL_INFO } from "@/data/official";
 
 export function ProjectBrowser({ base, allowPropose }) {
   const { projects, session } = useApp();
@@ -56,7 +57,7 @@ export function ProjectBrowser({ base, allowPropose }) {
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((project) => (
-            <Link key={project.id} to={`${base}/${project.id}`} className="rounded-card bg-white p-3 shadow-card transition hover:-translate-y-0.5">
+            <article key={project.id} className="rounded-card bg-white p-3 shadow-card transition hover:-translate-y-0.5">
               <ProjectPhoto project={project} />
               <div className="px-2 pb-2 pt-3">
                 <div className="flex items-start justify-between gap-2">
@@ -65,6 +66,8 @@ export function ProjectBrowser({ base, allowPropose }) {
                 </div>
                 <p className="mt-1 flex items-center gap-1 text-xs text-mute"><MapPin size={13} /> {project.location}</p>
                 <p className="mt-2 line-clamp-2 text-sm leading-6 text-mute">{project.summary}</p>
+                <p className="mt-2 text-xs leading-5 text-mute"><span className="font-bold text-ink">Project information:</span> {PROJECT_OFFICIAL_INFO[project.id]?.statement || project.summary}</p>
+                <a className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-forest" href={PROJECT_OFFICIAL_INFO[project.id]?.url || "https://kredl.karnataka.gov.in/english"} target="_blank" rel="noreferrer">{PROJECT_OFFICIAL_INFO[project.id]?.agency || "KREDL"} official information <ExternalLink size={12}/></a>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold text-ink">
                   <span>{project.type}</span>
                   <span className="text-right">{formatNumber(project.capacityKw)} kW</span>
@@ -74,8 +77,9 @@ export function ProjectBrowser({ base, allowPropose }) {
                 <div className="mt-2 h-1.5 rounded-full bg-canvas">
                   <div className="h-1.5 rounded-full bg-forest" style={{ width: `${project.progress}%` }} />
                 </div>
+                <Link className="mt-3 inline-block text-sm font-bold text-forest" to={`${base}/${project.id}`}>Open project details →</Link>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       )}

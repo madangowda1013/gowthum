@@ -45,7 +45,7 @@ export function SchemeBrowser({ base }) {
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           {filtered.map((scheme) => (
-            <Link key={scheme.id} to={`${base}/${scheme.id}`} className="rounded-card bg-white p-5 shadow-card hover:-translate-y-0.5">
+            <article key={scheme.id} className="rounded-card bg-white p-5 shadow-card hover:-translate-y-0.5">
               <div className="flex flex-wrap gap-2">
                 <Badge>{scheme.category}</Badge>
                 <Badge tone="slate">{scheme.level}</Badge>
@@ -55,7 +55,8 @@ export function SchemeBrowser({ base }) {
               <h2 className="mt-3 font-sans text-lg font-extrabold">{scheme.name}</h2>
               <p className="mt-2 text-sm leading-6 text-mute">{scheme.summary}</p>
               <p className="mt-3 text-xs font-semibold text-forest">Reviewed {formatDate(scheme.reviewed)}</p>
-            </Link>
+              <div className="mt-3 flex flex-wrap gap-4"><Link className="text-sm font-bold text-forest" to={`${base}/${scheme.id}`}>Full scheme information →</Link><a className="inline-flex items-center gap-1 text-sm font-bold text-forest" href={scheme.officialUrl} target="_blank" rel="noreferrer">Official website <ExternalLink size={14}/></a></div>
+            </article>
           ))}
         </div>
       )}
