@@ -4,12 +4,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+const repository = process.env.GITHUB_REPOSITORY?.split("/")[1];
+const inferredBase = repository && !repository.endsWith(".github.io") ? `/${repository}/` : "/";
+const base = process.env.VITE_BASE_PATH || inferredBase;
 
 export default defineConfig({
   // Keep Vite anchored to this project even when the dev command is started
   // from a different working directory.
   root,
   publicDir: path.resolve(root, "public"),
+  base,
   plugins: [react()],
   resolve: {
     alias: {
