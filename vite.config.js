@@ -6,6 +6,10 @@ import { fileURLToPath } from "node:url";
 const root = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  // Keep Vite anchored to this project even when the dev command is started
+  // from a different working directory.
+  root,
+  publicDir: path.resolve(root, "public"),
   plugins: [react()],
   resolve: {
     alias: {
@@ -14,6 +18,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    strictPort: true,
     host: true,
   },
 });
